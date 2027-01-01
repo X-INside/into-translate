@@ -7,7 +7,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Xml.Linq;
 
-// Purpose-built exporter for the simple paths and user-space gradients in Into.svg.
+// Into.svg uses absolute linear gradients and relative radial gradients.
 // No designer, package manager, external renderer or network access required.
 internal static class IconBuild {
     static double N(XElement x,string name) {
@@ -17,12 +17,22 @@ internal static class IconBuild {
         var root=XElement.Load(path);
         XNamespace svg=root.Name.Namespace;
         var fills=new Dictionary<string,Brush>();
-        foreach(var g in root.Element(svg+"defs").Elements(svg+"linearGradient")){
-            var b=new LinearGradientBrush{
-                MappingMode=BrushMappingMode.Absolute,
-                StartPoint=new Point(N(g,"x1"),N(g,"y1")),
-                EndPoint=new Point(N(g,"x2"),N(g,"y2"))
-            };
+        foreach(var g in root.Element(svg+"defs").Elements()){
+            GradientBrush b;
+            if(g.Name==svg+"linearGradient"){
+                b=new LinearGradientBrush{
+                    MappingMode=BrushMappingMode.Absolute,
+                    StartPoint=new Point(N(g,"x1"),N(g,"y1")),
+                    EndPoint=new Point(N(g,"x2"),N(g,"y2"))
+                };
+            }else if(g.Name==svg+"radialGradient"){
+                var center=new Point(N(g,"cx"),N(g,"cy"));
+                b=new RadialGradientBrush{
+                    MappingMode=BrushMappingMode.RelativeToBoundingBox,
+                    Center=center,GradientOrigin=center,RadiusX=N(g,"r"),RadiusY=N(g,"r")
+                };
+            }else throw new FormatException("Unsupported SVG gradient: "+g.Name);
+            b.SpreadMethod=GradientSpreadMethod.Pad;
             foreach(var stop in g.Elements(svg+"stop")){
                 Color c=(Color)ColorConverter.ConvertFromString((string)stop.Attribute("stop-color"));
                 if(stop.Attribute("stop-opacity")!=null)c.A=(byte)Math.Round(255*N(stop,"stop-opacity"));

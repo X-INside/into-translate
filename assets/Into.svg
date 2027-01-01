@@ -1,45 +1,44 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128">
   <title>Into Translate</title>
   <defs>
-    <linearGradient id="dot" gradientUnits="userSpaceOnUse" x1="20" y1="4" x2="43" y2="36">
-      <stop offset="0" stop-color="#67FFE3"/>
-      <stop offset=".30" stop-color="#0DEECB"/>
-      <stop offset=".73" stop-color="#00C7CD"/>
-      <stop offset="1" stop-color="#009BBE"/>
+    <linearGradient id="edge" gradientUnits="userSpaceOnUse" x1="10" y1="0" x2="10" y2="128">
+      <stop offset="0" stop-color="#D8D8DB"/>
+      <stop offset=".75" stop-color="#B6B6BC"/>
+      <stop offset="1" stop-color="#929298"/>
     </linearGradient>
-    <linearGradient id="stem" gradientUnits="userSpaceOnUse" x1="16" y1="40" x2="48" y2="97">
-      <stop offset="0" stop-color="#1CD4FA"/>
-      <stop offset=".27" stop-color="#0096FF"/>
-      <stop offset=".62" stop-color="#1262FA"/>
-      <stop offset=".88" stop-color="#1426BE"/>
-      <stop offset="1" stop-color="#291395"/>
+    <linearGradient id="paper" gradientUnits="userSpaceOnUse" x1="45" y1="32" x2="81" y2="126">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".7" stop-color="#FDFDFD"/>
+      <stop offset="1" stop-color="#F0F0F2"/>
     </linearGradient>
-    <linearGradient id="fold" gradientUnits="userSpaceOnUse" x1="29" y1="112" x2="103" y2="75">
-      <stop offset="0" stop-color="#0046E5"/>
-      <stop offset=".29" stop-color="#3639F0"/>
-      <stop offset=".64" stop-color="#7423F6"/>
-      <stop offset="1" stop-color="#BC4AFF"/>
+    <linearGradient id="ink" gradientUnits="userSpaceOnUse" x1="28" y1="12" x2="98" y2="115">
+      <stop offset="0" stop-color="#0C0C0C"/>
+      <stop offset="1" stop-color="#000000"/>
     </linearGradient>
-    <linearGradient id="edge" gradientUnits="userSpaceOnUse" x1="16" y1="83" x2="80" y2="92">
-      <stop offset="0" stop-color="#56C7FF" stop-opacity="0"/>
-      <stop offset=".26" stop-color="#B9FFFF" stop-opacity=".93"/>
-      <stop offset=".66" stop-color="#C1B7FF" stop-opacity=".7"/>
-      <stop offset="1" stop-color="#DAB8FF" stop-opacity="0"/>
+    <linearGradient id="crease" gradientUnits="userSpaceOnUse" x1="89" y1="33" x2="104" y2="18">
+      <stop offset="0" stop-color="#D3D3D7"/>
+      <stop offset="1" stop-color="#F1F1F3"/>
     </linearGradient>
-    <linearGradient id="rim" gradientUnits="userSpaceOnUse" x1="23" y1="42" x2="25" y2="49">
-      <stop offset="0" stop-color="#A9FBFF" stop-opacity=".68"/>
-      <stop offset=".75" stop-color="#7DDFFF" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="turn" gradientUnits="userSpaceOnUse" x1="40" y1="110" x2="38" y2="75">
-      <stop offset="0" stop-color="#80DFFF" stop-opacity="0"/>
-      <stop offset=".65" stop-color="#C7DEFF" stop-opacity=".2"/>
-      <stop offset="1" stop-color="#8EC0FF" stop-opacity=".06"/>
-    </linearGradient>
+    <radialGradient id="lift" cx=".50" cy=".50" r=".5">
+      <stop offset="0" stop-color="#000000" stop-opacity=".095"/>
+      <stop offset=".56" stop-color="#000000" stop-opacity=".025"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shade" cx=".755" cy=".51" r=".46">
+      <stop offset="0" stop-color="#0D0D18" stop-opacity=".19"/>
+      <stop offset=".55" stop-color="#161625" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#171723" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <circle cx="32" cy="20" r="16" fill="url(#dot)"/>
-  <path fill="url(#stem)" d="M15 74 V53 Q15 42 26 42 H38 Q49 42 49 53 V75 C49 84 54 89 64 89 H74 V102 H46 Q15 101 15 74Z"/>
-  <path fill="url(#rim)" d="M15 54 Q15 42 26 42 H38 Q49 42 49 54 C49 45 40 44 34 44 H29 Q16 44 15 54Z"/>
-  <path fill="url(#fold)" d="M15 66 C15 83 37 89 60 89 H80 Q82 89 82 87 V80 C82 74 88 72 92 75 L115 94 Q121 99 115 104 L92 123 C88 126 82 124 82 118 V111 Q82 109 80 109 H54 C29 109 15 96 15 74 Z"/>
-  <path fill="url(#turn)" d="M15 66 C15 83 37 89 60 89 H80 L80 109 H54 C29 109 15 96 15 74Z"/>
-  <path fill="url(#edge)" d="M15 66 C15 83 37 89 60 89 H80 V90 H60 C34 90 15 82 15 66Z"/>
+  <!-- White paper with a turned corner. -->
+  <path fill="url(#edge)" d="M24 3 H80 Q87 3 92 8 L114 30 Q119 35 119 42 V109 Q119 125 103 125 H24 Q8 125 8 109 V19 Q8 3 24 3Z"/>
+  <path fill="url(#paper)" d="M24 4.5 H80 Q86.5 4.5 91 9 L113 31 Q117.5 35.5 117.5 42 V107 Q117.5 122.5 102 122.5 H25 Q9.5 122.5 9.5 107 V19 Q9.5 4.5 24 4.5Z"/>
+  <path fill="url(#shade)" d="M68 17 H94 L112 35 Q117.5 37 117.5 45 V52 H68Z"/>
+  <path fill="url(#crease)" d="M78 4.5 H80 Q86.5 4.5 91 9 L113 31 Q117.5 35.5 117.5 42 V45 Q117.5 36 107 36 H96 Q85 36 85 25 V14 Q85 5 78 4.5Z"/>
+  <!-- Letterforms are paths, so they do not depend on any installed font. -->
+  <path fill="url(#ink)" fill-rule="evenodd" d="M21.5 50.18 L33.98 17 H43.38 L55.87 50.18 H47.57 L45.2 43.07 H32.01 L29.64 50.18Z M34.14 37.07 H43.15 L38.64 23.95Z"/>
+  <path fill="url(#ink)" fill-rule="evenodd" d="M83.38 69.53 L89.43 68 L91.8 74.5 H104.73 V80.32 H100.29 C98.68 86.36 95.93 91.49 91.87 95.92 Q97.46 100.28 105.87 102.65 L102.89 108.55 Q94.02 105.56 87.51 100.13 Q81.16 105.56 71.83 108.55 L69 102.73 Q77.49 100.36 83.15 95.92 C79.25 91.64 76.34 86.51 74.66 80.32 H70.3 V74.5 H85.29 Z M81.09 80.32 Q82.85 86.9 87.51 92.02 Q92.1 86.9 93.86 80.32Z"/>
+  <!-- Monoline arrow with round terminals and a square elbow. -->
+  <path fill="url(#lift)" d="M13 78 H71 V110 H13 Z"/>
+  <path fill="url(#ink)" d="M23.25 63.75 A3.75 3.75 0 0 1 30.75 63.75 V85.25 H51.95 L43.85 77.15 A3.75 3.75 0 0 1 49.15 71.85 L63.65 86.35 A3.75 3.75 0 0 1 63.65 91.65 L49.15 106.15 A3.75 3.75 0 0 1 43.85 100.85 L51.95 92.75 H23.25 Z"/>
 </svg>
