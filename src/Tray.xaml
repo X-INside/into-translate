@@ -1,0 +1,39 @@
+﻿<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Into 菜单" WindowStyle="None" ResizeMode="NoResize" Background="Transparent" SizeToContent="WidthAndHeight" ShowInTaskbar="False" Topmost="True" UseLayoutRounding="True" FontSize="14" TextOptions.TextFormattingMode="Display">
+  <Window.Resources><!--THEME--></Window.Resources>
+  <Border Name="Surface" CornerRadius="8" BorderBrush="{DynamicResource Edge}" Padding="4">
+    <StackPanel Width="254" KeyboardNavigation.DirectionalNavigation="Cycle" KeyboardNavigation.TabNavigation="Cycle">
+      <Button Name="Settings" Style="{StaticResource BaseButton}" Height="36" HorizontalContentAlignment="Stretch" Padding="12,0" AutomationProperties.Name="Into 设置">
+  <DockPanel><TextBlock Name="SettingsIcon" Style="{StaticResource Glyph}" Text="&#xE713;" Width="18" Margin="0,0,12,0"/>
+
+    <TextBlock Name="SettingsCaption" Text="Into 设置" VerticalAlignment="Center"/>
+  </DockPanel>
+</Button>
+      <Border Height="1" Background="{DynamicResource Divider}" Margin="8,4"/>
+      <Button Name="Clipboard" Style="{StaticResource BaseButton}" Height="36" HorizontalContentAlignment="Stretch" Padding="12,0" AutomationProperties.Name="读取剪贴板文字">
+  <DockPanel><TextBlock Name="ClipboardIcon" Style="{StaticResource Glyph}" Text="&#xE77F;" Width="18" Margin="0,0,12,0"/>
+    <TextBlock Name="Hint" DockPanel.Dock="Right" FontSize="12" Foreground="{DynamicResource Sub}" VerticalAlignment="Center" Text="Ctrl+Alt+Q"/>
+    <TextBlock Name="ClipboardCaption" Text="读取剪贴板文字" VerticalAlignment="Center"/>
+  </DockPanel>
+</Button>
+      <Button Name="Pause" Style="{StaticResource BaseButton}" Height="36" HorizontalContentAlignment="Stretch" Padding="12,0" AutomationProperties.Name="暂停自动取词">
+  <DockPanel><TextBlock Name="PauseIcon" Style="{StaticResource Glyph}" Text="&#xE769;" Width="18" Margin="0,0,12,0"/>
+
+    <TextBlock Name="PauseCaption" Text="暂停自动取词" VerticalAlignment="Center"/>
+  </DockPanel>
+</Button>
+      <Button Name="Sync" Style="{StaticResource BaseButton}" Height="36" HorizontalContentAlignment="Stretch" Padding="12,0" AutomationProperties.Name="没有待同步的生词">
+  <DockPanel><TextBlock Name="SyncIcon" Style="{StaticResource Glyph}" Text="&#xE895;" Width="18" Margin="0,0,12,0"/>
+
+    <TextBlock Name="SyncCaption" Text="没有待同步的生词" VerticalAlignment="Center"/>
+  </DockPanel>
+</Button>
+      <Border Height="1" Background="{DynamicResource Divider}" Margin="8,4"/>
+      <Button Name="Quit" Style="{StaticResource BaseButton}" Height="36" HorizontalContentAlignment="Stretch" Padding="12,0" AutomationProperties.Name="退出 Into">
+  <DockPanel><TextBlock Name="QuitIcon" Style="{StaticResource Glyph}" Text="&#xE7E8;" Width="18" Margin="0,0,12,0"/>
+
+    <TextBlock Name="QuitCaption" Text="退出 Into" VerticalAlignment="Center"/>
+  </DockPanel>
+</Button>
+    </StackPanel>
+  </Border>
+</Window>

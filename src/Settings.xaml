@@ -1,0 +1,183 @@
+﻿<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  Title="Into Translate · 设置" WindowStyle="None" ResizeMode="NoResize" Width="648" Height="750"
+  WindowStartupLocation="CenterScreen" Background="Transparent" UseLayoutRounding="True" FontSize="14"
+  TextOptions.TextFormattingMode="Display">
+  <Window.Resources><!--THEME--></Window.Resources>
+  <Border Name="Surface" BorderBrush="{DynamicResource Edge}" CornerRadius="8">
+    <DockPanel>
+      <Grid DockPanel.Dock="Top" Height="32">
+        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <Grid Name="TitleArea" Background="Transparent">
+          <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0">
+            <Image Name="Logo" Width="20" Height="20" RenderOptions.BitmapScalingMode="HighQuality" AutomationProperties.Name="Into"/>
+            <TextBlock Name="Wordmark" Margin="8,0,0,0" FontSize="13" VerticalAlignment="Center" ToolTip="Any language. One selection." AutomationProperties.Name="Into Translate"><Run FontWeight="SemiBold" Text="Into"/><Run Foreground="{DynamicResource Sub}" Text=" Translate"/></TextBlock>
+          </StackPanel>
+        </Grid>
+        <StackPanel Grid.Column="1" Orientation="Horizontal">
+          <Button Name="Minimize" Style="{StaticResource CaptionButton}" Content="&#xE921;" ToolTip="最小化" AutomationProperties.Name="最小化"/>
+          <Button Name="Dismiss" Style="{StaticResource CloseButton}" Content="&#xE8BB;" ToolTip="收起到托盘" AutomationProperties.Name="收起到托盘"/>
+        </StackPanel>
+      </Grid>
+      <DockPanel DockPanel.Dock="Top" Margin="28,16,28,16">
+        <Button Name="Preview" DockPanel.Dock="Right" VerticalAlignment="Center" ToolTip="使用示例文字预览，无需联网" Padding="12,4">
+          <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Glyph}" Text="&#xE890;" Margin="0,0,8,0"/><TextBlock Text="预览浮窗"/></StackPanel>
+        </Button>
+        <TextBlock Text="设置" FontFamily="Segoe UI Variable Display, Segoe UI, Microsoft YaHei UI" FontSize="28" FontWeight="SemiBold" LineHeight="36"/>
+      </DockPanel>
+      <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource Divider}" BorderThickness="0,1,0,0" Padding="28,16" Background="{DynamicResource SubtleHover}">
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+            <Button Name="Save" Style="{StaticResource AccentButton}" Width="104" Content="保存" IsDefault="True"/>
+            <Button Name="Cancel" Content="取消" Width="88" Margin="8,0,0,0"/>
+          </StackPanel>
+          <TextBlock Name="NoticeIcon" Style="{StaticResource Glyph}" FontSize="14" Text="&#xE72E;" Foreground="{DynamicResource Sub}" Margin="0,0,8,0"/>
+          <TextBlock Name="Notice" Style="{StaticResource Caption}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+        </DockPanel>
+      </Border>
+      <ScrollViewer Name="SettingsScroll" Focusable="False" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="28,0,28,16">
+          <TextBlock Style="{StaticResource Section}" Margin="0,0,0,8" Text="常规"/>
+          <Border Style="{StaticResource Group}">
+            <StackPanel>
+              <DockPanel Name="LanguageRow" MinHeight="68" Margin="16,0">
+                <TextBlock Name="LanguageGlyph" Style="{StaticResource Lead}" Text="&#xF1D4;"/>
+                <StackPanel Name="LanguagePickers" DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0,0,0">
+                  <ComboBox Name="SourceLanguage" Width="114" ToolTip="源语言" AutomationProperties.Name="源语言"/>
+                  <Grid Width="40" VerticalAlignment="Center">
+                    <TextBlock Name="DirectionArrow" Text="&#xE72A;" Style="{StaticResource Glyph}" FontSize="14" Foreground="{DynamicResource Sub}"/>
+                    <Button Name="SwapLanguages" Style="{StaticResource IconButton}" Content="&#xE8AB;" ToolTip="交换源语言和目标语言" AutomationProperties.Name="交换源语言和目标语言" Visibility="Collapsed"/>
+                  </Grid>
+                  <ComboBox Name="TargetLanguage" Width="114" ToolTip="目标语言" AutomationProperties.Name="目标语言"/>
+                </StackPanel>
+                <StackPanel VerticalAlignment="Center" Margin="0,8,0,8">
+                  <TextBlock Text="翻译语言"/>
+                  <TextBlock Name="LanguageHint" Style="{StaticResource Caption}" Margin="0,3,0,0"/>
+                </StackPanel>
+              </DockPanel>
+              <Border Height="1" Background="{DynamicResource Divider}"/>
+              <DockPanel MinHeight="68" Margin="16,0">
+                <TextBlock Style="{StaticResource Lead}" Text="&#xE774;"/>
+                <CheckBox Name="Auto" DockPanel.Dock="Right" VerticalAlignment="Center" AutomationProperties.Name="划词后自动翻译"/>
+                <TextBlock Name="SwitchState" Text="关" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="16,0,12,0"/>
+                <StackPanel VerticalAlignment="Center">
+                  <TextBlock Text="划词后自动翻译"/>
+                  <TextBlock Name="AutoHint" Style="{StaticResource Caption}" Margin="0,3,0,0" Text="点击翻译时才将选中文字发送给 OpenAI。"/>
+                </StackPanel>
+              </DockPanel>
+              <Border Height="1" Background="{DynamicResource Divider}"/>
+              <DockPanel Margin="16,0" MinHeight="60">
+                <TextBlock Style="{StaticResource Lead}" Text="&#xE790;"/>
+                <ComboBox Name="Mode" DockPanel.Dock="Right" Width="168" VerticalAlignment="Center" AutomationProperties.Name="应用主题"/>
+                <TextBlock Text="应用主题" VerticalAlignment="Center"/>
+              </DockPanel>
+            </StackPanel>
+          </Border>
+          <TextBlock Style="{StaticResource Section}" Text="翻译与收藏"/>
+          <Border Name="AIGroup" Style="{StaticResource Group}" Margin="0,0,0,4">
+  <StackPanel>
+    <Button Name="AIToggle" Style="{StaticResource Row}" AutomationProperties.Name="OpenAI 翻译 设置">
+      <DockPanel>
+        <TextBlock Style="{StaticResource Lead}" Text="&#xE99A;"/>
+        <TextBlock Name="AIChevron" Style="{StaticResource Glyph}" DockPanel.Dock="Right" FontSize="12" Text="&#xE70D;" Margin="20,0,3,0"/>
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+          <TextBlock Name="AIBadgeIcon" Style="{StaticResource Glyph}" Foreground="{DynamicResource Positive}" Text="&#xE930;" FontSize="14" Margin="0,0,6,0"/>
+          <TextBlock Name="AIBadge" VerticalAlignment="Center" Style="{StaticResource Caption}" Text="已配置"/>
+        </StackPanel>
+        <StackPanel VerticalAlignment="Center">
+          <TextBlock Text="OpenAI 翻译"/>
+          <TextBlock Name="AISummary" Style="{StaticResource Caption}" Margin="0,2,8,0" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+        </StackPanel>
+      </DockPanel>
+    </Button>
+    <Border Name="AIOptions" Visibility="Collapsed" Background="{DynamicResource RowFill}" BorderBrush="{DynamicResource Divider}" BorderThickness="0,1,0,0" Padding="56,16,16,16">
+      <StackPanel>
+        <DockPanel Margin="0,0,0,12">
+          <TextBlock VerticalAlignment="Center" Text="API Key" Width="102"/>
+          <Button Name="KeyPage" Style="{StaticResource Link}" Margin="8,0,0,0" DockPanel.Dock="Right" MinWidth="88">
+            <StackPanel Orientation="Horizontal"><TextBlock Text="获取密钥"/><TextBlock Style="{StaticResource Glyph}" Margin="6,0,0,0" FontSize="12" Text="&#xE8A7;"/></StackPanel>
+          </Button>
+          <Grid>
+            <PasswordBox Name="ApiKey" MaxLength="2048" AutomationProperties.Name="OpenAI 翻译 API Key" />
+            <TextBlock Name="KeyHint" Text="粘贴 API Key" Foreground="{DynamicResource Hint}" FontSize="13" Margin="12,0,8,0" IsHitTestVisible="False" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+          </Grid>
+        </DockPanel>
+        <DockPanel><TextBlock Width="102" Text="翻译模型" VerticalAlignment="Center"/><TextBox Name="Model" MaxLength="128" AutomationProperties.Name="翻译模型"/></DockPanel>
+      </StackPanel>
+    </Border>
+
+  </StackPanel>
+</Border>
+          <Border Name="EUGroup" Style="{StaticResource Group}" Margin="0,0,0,4">
+  <StackPanel>
+    <Button Name="EUToggle" Style="{StaticResource Row}" AutomationProperties.Name="欧路生词本 设置">
+      <DockPanel>
+        <TextBlock Style="{StaticResource Lead}" Text="&#xE8F1;"/>
+        <TextBlock Name="EUChevron" Style="{StaticResource Glyph}" DockPanel.Dock="Right" FontSize="12" Text="&#xE70D;" Margin="20,0,3,0"/>
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+          <TextBlock Name="EUBadgeIcon" Style="{StaticResource Glyph}" Foreground="{DynamicResource Positive}" Text="&#xE930;" FontSize="14" Margin="0,0,6,0"/>
+          <TextBlock Name="EUBadge" VerticalAlignment="Center" Style="{StaticResource Caption}" Text="已配置"/>
+        </StackPanel>
+        <StackPanel VerticalAlignment="Center">
+          <TextBlock Text="欧路生词本"/>
+          <TextBlock Name="EUSummary" Style="{StaticResource Caption}" Margin="0,2,8,0" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+        </StackPanel>
+      </DockPanel>
+    </Button>
+    <Border Name="EUOptions" Visibility="Collapsed" Background="{DynamicResource RowFill}" BorderBrush="{DynamicResource Divider}" BorderThickness="0,1,0,0" Padding="56,16,16,16">
+      <StackPanel>
+        <DockPanel Margin="0,0,0,12">
+          <TextBlock VerticalAlignment="Center" Text="个人授权" Width="102"/>
+          <Button Name="AuthPage" Style="{StaticResource Link}" Margin="8,0,0,0" DockPanel.Dock="Right" MinWidth="88">
+            <StackPanel Orientation="Horizontal"><TextBlock Text="获取授权"/><TextBlock Style="{StaticResource Glyph}" Margin="6,0,0,0" FontSize="12" Text="&#xE8A7;"/></StackPanel>
+          </Button>
+          <Grid>
+            <PasswordBox Name="Auth" MaxLength="8192" AutomationProperties.Name="欧路生词本 个人授权" />
+            <TextBlock Name="AuthHint" Text="粘贴 NIS 授权信息" Foreground="{DynamicResource Hint}" FontSize="13" Margin="12,0,8,0" IsHitTestVisible="False" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+          </Grid>
+        </DockPanel>
+        <DockPanel>
+            <TextBlock Width="102" Text="收藏到" VerticalAlignment="Center"/>
+            <Button Name="Fetch" Content="读取分组" MinWidth="88" Margin="8,0,0,0" DockPanel.Dock="Right"/>
+            <ComboBox Name="Books" AutomationProperties.Name="收藏到"/>
+          </DockPanel>
+      </StackPanel>
+    </Border>
+    <Border Name="QueueRow" Visibility="Collapsed" BorderBrush="{DynamicResource Divider}" BorderThickness="0,1,0,0" Padding="16,8">
+      <DockPanel><TextBlock Style="{StaticResource Lead}" Text="&#xE895;" FontSize="16"/>
+        <Button Name="Retry" DockPanel.Dock="Right" Content="重试" MinWidth="72"/>
+        <TextBlock Name="Queue" Style="{StaticResource Caption}" Margin="0,0,8,0" VerticalAlignment="Center"/>
+      </DockPanel>
+    </Border>
+  </StackPanel>
+</Border>
+          <TextBlock Style="{StaticResource Section}" Text="快捷键"/>
+          <Border Style="{StaticResource Group}">
+            <StackPanel>
+              <DockPanel Margin="16,0" MinHeight="46">
+    <TextBlock Style="{StaticResource Lead}" FontSize="17" Text="&#xE8B0;"/>
+    <StackPanel Name="TranslateKeys" Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+      <Border Style="{StaticResource Keycap}"><TextBlock Text="Ctrl"/></Border>
+      <Border Style="{StaticResource Keycap}"><TextBlock Text="Alt"/></Border>
+      <Border Style="{StaticResource Keycap}"><TextBlock Text="T"/></Border>
+    </StackPanel>
+    <TextBlock Name="TranslateConflict" Text="快捷键被占用" Visibility="Collapsed" DockPanel.Dock="Right" VerticalAlignment="Center" Foreground="{DynamicResource Alert}"/>
+    <TextBlock Text="翻译所选文字" VerticalAlignment="Center"/>
+  </DockPanel>
+              <Border Height="1" Background="{DynamicResource Divider}"/>
+              <DockPanel Margin="16,0" MinHeight="46">
+    <TextBlock Style="{StaticResource Lead}" FontSize="17" Text="&#xE77F;"/>
+    <StackPanel Name="ClipKeys" Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+      <Border Style="{StaticResource Keycap}"><TextBlock Text="Ctrl"/></Border>
+      <Border Style="{StaticResource Keycap}"><TextBlock Text="Alt"/></Border>
+      <Border Style="{StaticResource Keycap}"><TextBlock Text="Q"/></Border>
+    </StackPanel>
+    <TextBlock Name="ClipConflict" Text="快捷键被占用" Visibility="Collapsed" DockPanel.Dock="Right" VerticalAlignment="Center" Foreground="{DynamicResource Alert}"/>
+    <TextBlock Text="读取剪贴板文字" VerticalAlignment="Center"/>
+  </DockPanel>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </ScrollViewer>
+    </DockPanel>
+  </Border>
+</Window>
